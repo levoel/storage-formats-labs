@@ -1,0 +1,16 @@
+# Parquet Inspection Lab
+# Среда для исследования внутренней структуры Parquet-файлов
+
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: parquet-inspection-lab
+    volumes:
+      - ./exercises:/app/exercises
+      - ./data:/app/data
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: bash

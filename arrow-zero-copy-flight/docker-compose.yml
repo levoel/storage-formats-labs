@@ -1,0 +1,16 @@
+# Arrow Zero-Copy & Flight Lab
+# Среда для исследования буферов Arrow, IPC, zero-copy и Flight
+
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: arrow-zero-copy-flight-lab
+    volumes:
+      - ./exercises:/app/exercises
+      - ./data:/app/data
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: bash

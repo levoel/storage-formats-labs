@@ -1,0 +1,17 @@
+# Apache Hudi Lab
+# Среда для изучения timeline architecture, COW vs MOR, indexing,
+# incremental queries, table services (PySpark + hudi-rs)
+
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hudi-lab
+    volumes:
+      - ./exercises:/app/exercises
+      - ./data:/app/data
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: bash

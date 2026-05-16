@@ -1,0 +1,16 @@
+# Delta Lake Lab
+# Среда для изучения transaction log, time travel, VACUUM, data skipping, CDF
+
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: delta-lake-lab
+    volumes:
+      - ./exercises:/app/exercises
+      - ./data:/app/data
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: bash

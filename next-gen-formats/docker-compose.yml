@@ -1,0 +1,17 @@
+# Next-Gen Formats Lab
+# Среда для изучения Lance (dataset operations, vector search),
+# Vortex (через DuckDB extension) и сравнения форматов
+
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: next-gen-formats-lab
+    volumes:
+      - ./exercises:/app/exercises
+      - ./data:/app/data
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: bash
